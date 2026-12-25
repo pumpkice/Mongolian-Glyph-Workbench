@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先读我 · 安装与第一次复核</title>
+<link rel="stylesheet" href="../src/style.css"><style>main{max-width:930px}section{margin:14px auto}ol{margin:0;padding-left:24px}li{margin-bottom:8px}h1{font-size:25px}p{max-width:48em}code{background:#f3f6f4;padding:3px}footer{font-size:14px}</style>
+<main><div class="notice"><a href="../index.html">← 打开工作台</a><a href="../tests/index.html">运行本机自检 ↗</a></div>
+<h1>第一次使用蒙古文字形研究工作台</h1>
+<p>V1.4 独立复核版　RC1　MIT 许可</p>
+<section><h2>安装和启动</h2>
+<p>Windows 用户右击 ZIP，选择“全部提取”。进入解压后的 MGW 文件夹，用 Edge 或 Chrome 打开 <b>index.html</b>。其他系统也需要先解压。请将 src、examples、docs 和 tests 与入口文件放在一起。</p>
+<p>日常使用不需要安装代码工具。仅在浏览器禁止本地文件校验时，才需要按 README.md 开启本机服务。本次记录的实测环境是 Linux 上的 Chromium，Windows 实机仍待复测。</p>
+</section>
+<section><h2>用两分钟核对结果</h2><ol>
+<li>默认显示 A、B 两页示例。搜索 <b>b</b> 或 <b>U+182A</b>，两次均命中 4 个部件。这些形状由几何图元生成，编码只用于练习。</li>
+<li>点“按页取样”并打开“轮廓”和“叠加”。勾选“统一像素比例”会改变显示尺度。两张图的原始扫描分辨率仍需单独核实。</li>
+<li>点 A01 并选择“骨架”。把滑块从 140 调至 120，骨架像素数会从 406 变为 357。对照原图检查浅灰横线。</li>
+<li>展开页面底部的原始记录。第一个部件来自 <b>demo.json</b> 的第一个任务、第一个标注、第六个 result 元素。JSON 下标从 0 开始。词框为 A-W1，列框为 A-C1。</li>
+<li>输入判断依据，先点“记录本次复核”，再“导出复核 JSON”。下次用相同文件，在同一阈值下读回。更换输入或关闭页面前请先留好导出文件。</li></ol></section>
+<section><h2>观察像素总数相同的位置差异</h2>
+<p>点“导入本地标注与图像”。在 examples 文件夹内按住 Ctrl，同时选中 <code>demo.json</code>、<code>A.png</code>、<code>B.png</code>、<code>atlas.json</code> 和 <code>shape0.json</code>。保持默认阈值，点击“骨架差异”。A01 有一个像素从原位移到相邻位置，两张骨架各有 406 个前景像素，差异图上有 2 个位置不同。</p></section>
+<section><h2>换成授权材料</h2>
+<p>请选择原始 JSON 及同名扫描件。另一种输入为 YOLO 多边形 TXT、对应的 classes.txt 和同名图像。压缩文件须先解压。切勿直接上传或发布原件及复核导出。输入只在浏览器本地处理。</p>
+<p>若显示“图像尺寸不符”，请找原分辨率扫描件。缩略图不能代替原图。若缺少父词、父列或字腔，直接保留未登记状态。图像与标注同名同尺寸也不能证明二者确实配对，请查看页面定位图。</p>
+<p>“导出筛选索引”涵盖筛选命中项，“导出选中来源 JSON”仅涵盖比较栏中的对象。复核 JSON 仅包含已记录的意见。同一部件的不同阈值分别保存。</p></section>
+<footer>本包未公开。完整格式和测试方法在 docs 目录中。</footer></main></html>
