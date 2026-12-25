@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>蒙古文字形研究工作台 · V1.4 独立复核版</title>
+<link rel="stylesheet" href="src/style.css">
+<script defer src="src/core.js"></script><script defer src="src/demo.js"></script><script defer src="src/archive.js"></script><script defer src="src/app.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 44"><path d="M15 3v38m6-38v13l10 5v8l-10 4v8M8 10v21" stroke="currentColor" fill="none" stroke-width="3"/></svg>
+<div><h1>蒙古文字形研究工作台</h1><small>独立复核版　V1.4　RC1</small></div></div>
+<div class="actions"><button id="demo">恢复示例</button><button id="open">导入本地标注与图像</button><input hidden multiple id="files" type="file" accept=".json,.txt,.png,.jpg,.jpeg,.webp"></div></header>
+<main>
+<div class="notice"><span id="dataset" role="status">正在读取合成示例…</span><span>离线处理　<a href="docs/start.html" target="_blank" rel="noopener">使用说明 ↗</a>　<a href="tests/index.html" target="_blank" rel="noopener">运行自检 ↗</a></span></div>
+<div id="feedback" role="alert" hidden></div>
+<div class="layout">
+<aside>
+<p class="eyebrow">01　检索</p>
+<label for="query">Unicode、别名或区域 ID</label>
+<div class="row"><input type="search" id="query" value="U+182A" placeholder="U+182A / b / ᠪ"><button id="reset">清空</button></div>
+<select id="page" aria-label="筛选页面"><option value="">全部页面</option></select>
+<div class="line"><b id="hits"></b><button id="sample" class="text">按页取样</button></div>
+<div id="results" aria-label="检索结果"></div>
+<div class="line"><button id="prev" aria-label="上一页">‹</button><small id="range"></small><button id="next" aria-label="下一页">›</button></div>
+<details><summary>批量核对与导出</summary><p class="hint">按当前筛选导出来源，或分别用 120、140、160 三个阈值复算。每批复算最多 100 个部件。</p><p><button id="allSources">导出筛选索引</button></p><p><button id="sweep">三阈值复算</button></p><small id="progress" role="status"></small></details>
+<details><summary id="warnCount">导入检查</summary><pre id="warnings"></pre><button id="issues">导出检查记录</button></details>
+</aside>
+<div class="workspace">
+<section id="board">
+<div class="line"><h2>02　字形比较 <small id="selected"></small></h2><button id="clear" class="text">清空比较</button></div>
+<div class="line controls"><div id="modes" class="row"></div><label class="inline"><input type="checkbox" id="scale">统一像素比例</label></div>
+<div id="panels"></div><div id="legend"></div>
+<p id="hint" class="hint"></p>
+<div class="line"><span id="sampleStatus"></span><button id="png">导出比较图 PNG</button></div>
+</section>
+<section id="review">
+<div class="line"><h2>03　骨架复核</h2><b id="current"></b></div>
+<div class="line"><label class="inline" for="threshold">灰度阈值 ≤ <b id="number">140</b></label><input id="threshold" type="range" min="0" max="255" value="140"><button id="default">恢复 140</button></div>
+<div id="measures"></div><p id="auditNote" class="hint" hidden></p>
+<p class="hint">骨架来自轮廓内的二值墨迹。端点按八邻域计数，分叉像素数不等同于分叉个数。改变阈值后请重新检查。</p>
+<div class="row reviewFields"><select id="decision" aria-label="复核状态"><option>待复核</option><option>保留</option><option>疑似断裂</option><option>疑似粘连</option><option>边界待查</option><option>其他</option></select>
+<input id="memo" aria-label="复核意见" maxlength="600" placeholder="记录观察依据或疑问"><button class="solid" id="save">记录本次复核</button></div>
+<div class="line"><small id="saved">仅保存在当前会话</small><div class="row"><button id="reload">载入复核记录</button><input hidden id="sidecar" type="file" accept=".json"><button id="export">导出复核 JSON</button></div></div>
+</section>
+<section id="source">
+<div class="line"><h2>04　原始标注追溯</h2><button id="evidence">导出选中来源 JSON</button></div>
+<div id="trace"></div>
+</section>
+</div>
+</div>
+<footer>只读导入，关闭窗口前请导出复核记录。导出文件可能包含来源文件名、标注定位与研究意见，请保存在受控目录。</footer>
+</main>
+<noscript>工作台需要启用 JavaScript。请完整解压后打开 index.html。</noscript>
+</body></html>

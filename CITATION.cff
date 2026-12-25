@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the exact version of Mongolian Glyph Workbench used in your analysis."
+title: Mongolian Glyph Workbench
+version: 1.4.0-rc.1
+type: software
+license: MIT
+authors:
+  - given-names: Nan
+    family-names: Zhao
+  - given-names: Hongchen
+    family-names: Chen
+  - given-names: Batu
+    family-names: Bilige
